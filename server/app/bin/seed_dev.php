@@ -14,16 +14,12 @@ if (($config['env'] ?? 'prod') !== 'dev') {
 }
 $pdo = Bandeja\Db::connect($config);
 $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
-foreach (['note_events','note_images','note_sources','note_sections','notes','seen_items','sync_state','sessions','user_sections','sections','users'] as $t) {
+foreach (['note_events','note_images','note_sources','note_sections','notes','seen_items','sync_state','sessions','user_sections','users'] as $t) {
     $pdo->exec("TRUNCATE TABLE $t");
 }
 $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 
-$sections = ['zapallar' => 'Zapallar', 'quintero' => 'Quintero', 'renaca' => 'Reñaca', 'ciencia-tecnologia' => 'Ciencia y Tecnología', 'ambiental' => 'Ambiental'];
-$ins = $pdo->prepare('INSERT INTO sections (slug, name) VALUES (?, ?)');
-foreach ($sections as $slug => $name) {
-    $ins->execute([$slug, $name]);
-}
+// Usa el catálogo de la migración 003.
 $sid = $pdo->query('SELECT slug, id FROM sections')->fetchAll(PDO::FETCH_KEY_PAIR);
 
 // Cinco participantes ficticios (wp_user_id 101–105) + uno fuera del piloto (106).
@@ -31,7 +27,7 @@ $users = [
     [101, 'practicante1', 'Practicante Uno',  0, 1, 'zapallar'],
     [102, 'practicante2', 'Practicante Dos',  0, 1, 'quintero'],
     [103, 'practicante3', 'Practicante Tres', 0, 1, 'renaca'],
-    [104, 'practicante4', 'Practicante Cuatro', 0, 1, 'ciencia-tecnologia'],
+    [104, 'practicante4', 'Practicante Cuatro', 0, 1, 'ciencia-y-tecnologia'],
     [105, 'coordinador',  'Coordinación',     1, 1, 'ambiental'],
     [106, 'externo',      'Usuario fuera del piloto', 0, 0, 'zapallar'],
 ];
@@ -45,7 +41,7 @@ foreach ($users as [$wp, $login, $name, $coord, $pilot, $sec]) {
 $notes = [
     ['gmail', 'Municipalidad de Zapallar anuncia operativo de verano (ficticio)', 'zapallar', 0, 2],
     ['web',   'Quintero inaugura nueva sede vecinal (ficticio)', 'quintero', 0, 5],
-    ['gmail', 'Comunicado con adjunto PDF sobre ciencia escolar (ficticio)', 'ciencia-tecnologia', 1, 1],
+    ['gmail', 'Comunicado con adjunto PDF sobre ciencia escolar (ficticio)', 'ciencia-y-tecnologia', 1, 1],
     ['web',   'Reñaca: cierre temporal de calle (ficticio)', 'renaca', 0, 30],
     ['gmail', 'Correo dudoso sin sección clara (ficticio)', null, 0, 10],
 ];

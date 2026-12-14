@@ -6,7 +6,7 @@ declare(strict_types=1);
 $appDir = getenv('BANDEJA_APP') ?: dirname(__DIR__) . '/app';
 require $appDir . '/src/bootstrap.php';
 
-use Bandeja\{Auth, Conflict, Db, Forbidden, Notes, NotFound};
+use Bandeja\{Auth, AuthFailed, Conflict, Db, Forbidden, Notes, NotFound, WordPress};
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -38,6 +38,27 @@ try {
     $method = $_SERVER['REQUEST_METHOD'];
     $path = '/' . trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
     $path = preg_replace('#^.*?/api#', '/api', $path);
+
+    // Canje del código de un solo uso emitido por WordPress (plugin «Contraplano Bandeja – Acceso»).
+    if ($method === 'POST' && $path === '/api/auth/redeem') {
+        $body = json_body();
+        $code = (string) ($body['code'] ?? '');
+        $verifier = (string) ($body['verifier'] ?? '');
+        if (!preg_match('/^[A-Za-z0-9_-]{43}$/', $code) || !preg_match('/^[A-Za-z0-9_-]{43,128}$/', $verifier)) {
+            respond(400, ['error' => 'Solicitud no válida']);
+        }
+        $wp = new WordPress($pdo, $config);
+        try {
+            $identity = $wp->redeem($code, $verifier);
+        } catch (AuthFailed) {
+            respond(401, ['error' => 'No se pudo verificar el acceso con WordPress. Vuelve a intentarlo.']);
+        }
+        $userId = $wp->syncPilotUser($identity);
+        if ($userId === null) {
+            respond(403, ['error' => 'Tu cuenta de WordPress no está habilitada para el piloto de la Bandeja Editorial.']);
+        }
+        respond(200, ['token' => $auth->issueSession($userId)]);
+    }
 
     // Inicio de sesión solo para desarrollo local (datos ficticios). Desactivado fuera de env=dev.
     if ($method === 'POST' && $path === '/api/dev/login') {

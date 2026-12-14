@@ -45,6 +45,7 @@ foreach ([101, 102, 103, 104, 105] as $wp) {
 [$c, $d] = req('GET', "$base/api/dashboard", $t[101]);
 check('Dashboard practicante 101', $c === 200);
 check('Bloque de sección = Zapallar', ($d['sections'][0]['name'] ?? '') === 'Zapallar');
+$zapallarId = (int) ($d['sections'][0]['id'] ?? 0);
 check('Nota de Zapallar en su bloque', count($d['mine']) === 1 && $d['mine'][0]['id'] === 1);
 check('Practicante no ve notas en revisión', count($d['review']) === 0);
 $origins = array_column($d['others'], 'origin');
@@ -92,7 +93,7 @@ check('Coordinación asigna nota de Reñaca a 101', $c === 200);
 check('Aparece en Asignados de 101', in_array(4, array_column($d['assigned'], 'id'), true));
 [$c] = req('POST', "$base/api/notes/4/claim", $t[103]);
 check('Nota asignada no se puede tomar', $c === 409, "HTTP $c");
-[$c] = req('POST', "$base/api/notes/5/sections", $t[105], ['section_ids' => [1]]);
+[$c] = req('POST', "$base/api/notes/5/sections", $t[105], ['section_ids' => [$zapallarId]]);
 check('Coordinación corrige sección de nota dudosa', $c === 200);
 [$c, $d] = req('GET', "$base/api/dashboard", $t[101]);
 check('La nota corregida aparece en Zapallar', in_array(5, array_column($d['mine'], 'id'), true));
@@ -100,7 +101,8 @@ check('La nota corregida aparece en Zapallar', in_array(5, array_column($d['mine
 // 6. Nota manual
 [$c] = req('POST', "$base/api/notes", $t[102], ['title' => '', 'body' => 'x']);
 check('Nota manual sin título rechazada', $c === 422, "HTTP $c");
-[$c, $r] = req('POST', "$base/api/notes", $t[102], ['title' => 'Nota manual de prueba', 'body' => 'Cuerpo manual.', 'section_ids' => [2]]);
+$quinteroId = (int) (req('GET', "$base/api/dashboard", $t[102])[1]['sections'][0]['id'] ?? 0);
+[$c, $r] = req('POST', "$base/api/notes", $t[102], ['title' => 'Nota manual de prueba', 'body' => 'Cuerpo manual.', 'section_ids' => [$quinteroId]]);
 check('Nota manual creada sin enlace', $c === 201 && is_int($r['id'] ?? null));
 [$c, $d] = req('GET', "$base/api/dashboard", $t[102]);
 $manual = array_values(array_filter($d['mine'], fn ($n) => $n['id'] === ($r['id'] ?? -1)))[0] ?? null;

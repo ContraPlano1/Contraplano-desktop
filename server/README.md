@@ -22,7 +22,8 @@ mysql -uroot -e "CREATE DATABASE bandeja_dev CHARACTER SET utf8mb4 COLLATE utf8m
   CREATE USER 'bandeja'@'localhost' IDENTIFIED BY 'dev-only'; GRANT ALL ON bandeja_dev.* TO 'bandeja'@'localhost';"
 cp config.example.php config.local.php        # ajustar credenciales; env = 'dev'
 php app/bin/migrate.php
-php app/bin/seed_dev.php                       # 5 participantes ficticios (wp_user_id 101-105; 105 = coordinación) + 1 fuera del piloto
+php app/bin/pilot_users.php                    # lista blanca desde 'pilot' en config.local.php
+php app/bin/seed_dev.php                       # SOLO en una base de pruebas: borra usuarios y notas y crea 5 ficticios (wp_user_id 101-105)
 PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8099 -t public public/index.php
 BASE=http://127.0.0.1:8099 php tests/api_test.php
 BASE=http://127.0.0.1:8099 php tests/race_test.php 40
@@ -34,7 +35,8 @@ Autenticación: `Authorization: Bearer <token>` (la base solo guarda el sha256 d
 
 | Método y ruta | Quién | Efecto |
 |---|---|---|
-| POST /api/dev/login `{wp_user_id}` | solo env=dev | Sesión para un usuario ficticio del piloto. En Fase 2 se reemplaza por el canje del código emitido por WordPress. |
+| POST /api/auth/redeem `{code, verifier}` | público | Canjea con WordPress el código del plugin «Contraplano Bandeja – Acceso» (HMAC + PKCE). Solo da sesión a la lista del piloto. Sincroniza el nombre, la capacidad de publicar y los bloques. |
+| POST /api/dev/login `{wp_user_id}` | solo env=dev | Sesión para un usuario ficticio (pruebas sin WordPress). |
 | GET /api/me | participante | Usuario actual |
 | GET /api/dashboard | participante | `sections`, `mine` (mi sección), `assigned`, `others`, `review` (solo coordinación). Gmail primero y luego lo más reciente. |
 | POST /api/notes `{title, body, section_ids}` | participante | Nota manual. Queda tomada por su autor. |
@@ -43,6 +45,13 @@ Autenticación: `Authorization: Bearer <token>` (la base solo guarda el sha256 d
 | POST /api/notes/{id}/assign `{user_id}` | coordinación | Asigna, también a alguien de otra sección |
 | POST /api/notes/{id}/sections `{section_ids}` | coordinación | Corrige la sección y saca la nota de revisión |
 | POST /api/logout | participante | Revoca el token |
+
+## Prueba del acceso con un WordPress local
+1. WordPress 7.1.x local (p. ej. `git clone --depth 1 --branch 7.1.5 https://github.com/WordPress/WordPress.git`) con `php -S 127.0.0.1:8088`.
+2. Enlazar `wordpress/contraplano-bandeja-acceso` en `wp-content/plugins/` y activarlo. Definir `CONTRAPLANO_BANDEJA_SECRET` en wp-config.
+3. Crear usuarios de prueba con los logins del piloto, más uno fuera de él, y una tabla `wp_practicantes` ficticia (correo, bloque_asignado, segundo_bloque).
+4. En `config.local.php`: `wordpress.base_url = http://127.0.0.1:8088`, el mismo secreto y `allow_http = true`.
+5. `WP_BASE=http://127.0.0.1:8088 SERVICE=http://127.0.0.1:8100 WP_TEST_PASS=... WP_SECRET=... python -m unittest src/tests_bandeja/test_auth_e2e.py -v`
 
 ## Decisiones
 - Atomicidad: cada cambio de responsable es un `UPDATE ... WHERE state = ...` condicional y se comprueba `rowCount() === 1`.
