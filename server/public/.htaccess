@@ -1,0 +1,23 @@
+# Bandeja Editorial — raíz web de desktop-test.contraplano.cl (LiteSpeed / Apache)
+Options -Indexes
+
+# Solo HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Nunca servir archivos de configuración, ocultos ni de respaldo
+<FilesMatch "(^\.|\.(ini|log|sql|bak|dist|example|md|sh|lock)$|^config\.local\.php$)">
+    Require all denied
+</FilesMatch>
+
+# Todo lo demás va al controlador de la API (cgi-bin y archivos existentes se respetan)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !^/cgi-bin/
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+</IfModule>

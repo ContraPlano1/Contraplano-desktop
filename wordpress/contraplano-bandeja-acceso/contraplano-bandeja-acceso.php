@@ -176,7 +176,7 @@ function cp_bandeja_blocks_for(WP_User $user): array
     if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table))) !== $table) {
         return $result;
     }
-    $columns = apply_filters('cp_bandeja_practicantes_columns', cp_bandeja_detect_columns($table));
+    $columns = apply_filters('cp_bandeja_practicantes_columns', cp_bandeja_columns($table));
     if (empty($columns['email']) || empty($columns['primary'])) {
         $result['source'] = 'unmapped';
         return $result;
@@ -197,10 +197,20 @@ function cp_bandeja_blocks_for(WP_User $user): array
     return $result;
 }
 
-function cp_bandeja_detect_columns(string $table): array
+/** Esquema conocido de Gestión de Practicantes 1.7.1 (verificado en contraplano.cl el 2026-12-14); si cambia, se detecta por nombre. */
+function cp_bandeja_columns(string $table): array
 {
     global $wpdb;
     $names = $wpdb->get_col("SHOW COLUMNS FROM `$table`");
+    $known = ['id' => 'id', 'email' => 'correo_wp', 'primary' => 'bloque_asignado', 'secondary' => 'bloque_asignado_2'];
+    if (!array_diff(array_values($known), $names)) {
+        return $known;
+    }
+    return cp_bandeja_detect_columns($names);
+}
+
+function cp_bandeja_detect_columns(array $names): array
+{
     $found = ['id' => null, 'email' => null, 'primary' => null, 'secondary' => null];
     foreach ($names as $name) {
         $n = strtolower($name);

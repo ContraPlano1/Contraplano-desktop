@@ -24,7 +24,16 @@ final class WordPress
         $body = json_encode(['code' => $code, 'verifier' => $verifier]);
         $ts = (string) time();
         $ch = curl_init($base . '/wp-json/contraplano-bandeja/v1/redeem');
+        // Opcional: llamar al WordPress directo en el servidor de origen (sin pasar por Cloudflare),
+        // p. ej. 'origin_ip' => '216.185.51.20'. TLS se sigue validando contra el nombre del sitio.
+        $originIp = (string) ($wp['origin_ip'] ?? '');
+        if ($originIp !== '' && filter_var($originIp, FILTER_VALIDATE_IP)) {
+            $host = (string) parse_url($base, PHP_URL_HOST);
+            $port = (int) (parse_url($base, PHP_URL_PORT) ?: (str_starts_with($base, 'https:') ? 443 : 80));
+            curl_setopt($ch, CURLOPT_RESOLVE, ["$host:$port:$originIp"]);
+        }
         curl_setopt_array($ch, [
+            CURLOPT_USERAGENT => 'ContraplanoBandeja/0.1 (+servicio de la Bandeja Editorial)',
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => $body,
             CURLOPT_RETURNTRANSFER => true,

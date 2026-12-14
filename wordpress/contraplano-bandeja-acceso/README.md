@@ -20,9 +20,10 @@ y el plugin no crea contraseñas de aplicación ni otras credenciales de WordPre
 4. Para desactivarlo, basta con desactivar el plugin. No crea tablas. Usa transients que vencen solos.
 
 ## Pendiente de verificar en contraplano.cl
-- **WPS Hide Login y `admin-post.php` sin sesión.** No se pudo probar desde el entorno de desarrollo. Si devuelve 404, la app pedirá
-  primero iniciar sesión en WordPress, o abrirá `/ccpentryp/?redirect_to=<url>`.
-- **Columnas de la tabla `{prefix}practicantes`.** Se detectan por nombre (correo/email, bloque, segundo bloque). Si la detección
-  no coincide, el canje responde `blocks.source = "unmapped"` y se fijan las columnas con el filtro `cp_bandeja_practicantes_columns`.
-- **Iron Security, Headers Security y LiteSpeed.** Hay que confirmar que no bloquean ni cachean `/wp-json/contraplano-bandeja/v1/redeem`
-  ni la redirección a 127.0.0.1.
+Verificado el 2026-12-14 (solo lectura, sin el plugin instalado):
+- `admin-post.php` sin sesión responde con `wp_die`, es decir, WordPress procesa la petición y WPS Hide Login no la bloquea.
+- La tabla `{prefix}practicantes` usa `id`, `correo_wp`, `bloque_asignado` y `bloque_asignado_2`. Están fijadas en el plugin; si cambian,
+  se detectan por nombre y, si no se encuentran, el canje responde `blocks.source = "unmapped"`. Ajuste manual con el filtro `cp_bandeja_practicantes_columns`.
+- La API REST responde sin sesión (`/wp-json/` lista los namespaces).
+
+Pendiente al instalar: probar el canje real servicio → WordPress (Cloudflare delante de contraplano.cl; usar `origin_ip` si hay bloqueo).

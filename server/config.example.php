@@ -14,6 +14,7 @@ return [
         'base_url'   => 'https://contraplano.cl',
         'secret'     => 'cambia-esto',
         'allow_http' => false,       // solo true para el WordPress local de pruebas
+        'origin_ip'  => '',          // opcional: '216.185.51.20' para no pasar por Cloudflare (mismo hosting)
     ],
     // Lista blanca del piloto por usuario de WordPress (se aplica con app/bin/pilot_users.php).
     'pilot' => [
