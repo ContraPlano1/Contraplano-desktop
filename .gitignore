@@ -1,0 +1,9 @@
+# Notas internas de Bandeja Editorial (no se suben)
+docs/bandeja-editorial/
+
+# Configuración privada del servicio (credenciales)
+server/config.local.php
+config.local.php
+# Python
+__pycache__/
+*.pyc
