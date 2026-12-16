@@ -1,0 +1,559 @@
+PREPARADOR CONTRAPLANO v3.1.101
+
+NOVEDAD 3.1.101: REDACCIÓN CON IA LOCAL (REEMPLAZA AL HUMANIZADOR)
+El botón Redactar con IA local reemplaza al humanizador del sitio: la nota se escribe con Ollama en este PC y no gasta tokens.
+- Escribe en español de Chile, sin expresiones de España (vosotros, coche, ordenador, coger…).
+- No usa "histórico", "impactante" ni "increíble", ni en el texto ni en el título SEO.
+- Busca un mínimo de 600 palabras sin inventar datos: si falta largo, amplía con datos del original y explicaciones neutrales de las instituciones nombradas.
+- Arma subtítulos, palabra clave, palabras secundarias, título SEO, slug y descripción. Una copia queda en nota_redactada.txt, en la carpeta VideoN de la imagen.
+- Cada oración se contrasta con la noticia original y se quitan las que no tienen respaldo.
+- Si la nota queda bajo 600 palabras o no se pudo verificar, el preparador avisa y la deja como borrador (sin publicar ni MRC).
+- Si la palabra clave aparece poco (Rank Math pide 1 a 1,5 %), reescribe algunas oraciones para incluirla, sin cambiar su sentido ni sus cifras.
+REVISIÓN Y ENLACES: antes de enviar a WordPress se abre una ventana con la nota. Para agregar un enlace, selecciona una frase con el mouse, pulsa «Agregar enlace» y pega la dirección; la frase queda en azul. «Quitar enlace» lo elimina. Los enlaces son opcionales (Rank Math pide uno a otro sitio y uno a otra nota de Contraplano). «Cancelar» no envía nada.
+DESCARGA DE NOTICIAS: si un sitio rechaza la descarga (error 403), el preparador reintenta con el curl que trae Windows, que muchos sitios sí aceptan. Si la página descargada no trae el texto (algunos sitios entregan una versión «para robots»), también reintenta con curl. Además reconoce los párrafos que el diario marca como tales (como La Tercera) y, si la página no los muestra, usa el texto completo que los diarios publican para buscadores (articleBody). El nombre del sitio se quita del título («Titular - La Tercera»). Si tampoco funciona, copia el texto y usa «Escribir mi noticia».
+En WordPress solo cambió una cosa: la extensión convierte [frase](https://…) en un enlace real, como ya hacía con ## subtítulo y **negrita**. La nota entra por el mismo camino que una noticia manual.
+
+ACTUALIZAR
+1. Cierra el preparador anterior y extrae el paquete completo en su carpeta permanente.
+2. Extrae Contraplano_Autocompletar_Extension.zip sobre la carpeta de la extensión que ya cargaste en Opera. Incluye los cuatro archivos: manifest.json, bootstrap.js, content.js y background.js.
+3. En opera://extensions pulsa Recargar en Autocompletar Contraplano.
+4. Abre Abrir_Preparador_Contraplano.bat. Mantén el preparador, CMD y Ollama abiertos.
+
+MODO AUTOMÁTICO
+Selecciona Automático en Fuente de la noticia. Solo la URL de origen se puede escribir; el título y el cuerpo quedan bloqueados.
+Pega la URL y pulsa Obtener noticia para importar el artículo completo. Descarga su imagen o elige una imagen de tu PC.
+Para una noticia nueva, Enviar al humanizador utiliza el flujo habitual: humanizar, comprobar el mínimo de 600 palabras y crear la entrada.
+Para retomar una entrada, abre la pestaña WordPress y pega su URL de edición. El botón cambia a Abrir entrada existente. Se conserva el contenido actual y no pasa por el humanizador.
+Si cambias de Manual a Automático, vuelve a pulsar Obtener noticia antes de enviar una noticia nueva: no reutiliza tus textos manuales como si hubieran sido importados de la URL.
+
+MODO MANUAL
+Selecciona Manual. La URL de origen y el campo para retomar entradas existentes quedan deshabilitados.
+Escribe tu título y contenido. Utiliza texto plano; separa párrafos con una línea vacía. El título de la entrada será el que elegiste.
+Pulsa Elegir imagen de mi PC y selecciona una captura u otra imagen propia.
+Crear noticia manual abre post-new.php y guarda tus textos como un nuevo borrador de WordPress. No utiliza el humanizador y no reescribe ni acorta tu cuerpo con IA.
+Opcional: marca Pasar mi texto manual por el humanizador. El botón cambia a Enviar mi texto al humanizador y utiliza tus textos como entrada del humanizador, conservando tu imagen y las opciones de publicar/MRC. En este caso el humanizador sí puede modificar el título y el cuerpo. Con la casilla desmarcada se conserva la creación directa sin humanizar.
+Después añade la imagen y los bloques finales habituales, configura imagen destacada, categorías, etiquetas y metadatos SEO. Si no existen palabras clave, Ollama extrae una principal y palabras secundarias del título y contenido, y comprueba que queden visibles y guardadas en Rank Math. Si Ollama falla o no encuentra una frase adecuada, deja las palabras clave pendientes de revisión; no elige una frase arbitraria como respaldo. El título visible y el texto que escribiste se conservan.
+El texto manual no se amplía para cumplir mínimos SEO. Una noticia breve puede quedar por debajo de los 83 puntos necesarios para publicar automáticamente.
+
+ELEGIR QUÉ SE AUTOMATIZA
+En la pestaña WordPress hay dos casillas independientes:
+- Publicar automáticamente: publica solo con 83 puntos o más y sin errores en la revisión. Desmarcada: guarda como borrador y no pulsa Publicar.
+- Completar MRC automáticamente: abre MRC y completa el formulario solo después de confirmar que la entrada está publicada. Desmarcada: termina en la entrada y no abre MRC.
+Las dos casillas están marcadas inicialmente, conservando el comportamiento anterior. Compruébalas antes de enviar; cada ejecución transmite su selección a la extensión.
+Si desactivas Publicar y mantienes MRC activado en una noticia nueva, se guarda el borrador y se informa que MRC requiere una noticia publicada. No se inventa una URL pública ni se publica sin tu selección.
+Una entrada que ya estaba publicada puede ir a MRC sin publicarla otra vez, aunque Publicar automáticamente esté desmarcado.
+Una entrada existente con 83+ omite la preparación repetida y no vuelve a subir la imagen. Las entradas publicadas no se reescriben.
+
+IMÁGENES Y CARPETAS
+Descargar imagen crea automáticamente la siguiente carpeta VideoN en C:\Users\elias\OneDrive\Escritorio\VideosContraplano.
+Elegir imagen de mi PC acepta un archivo de cualquier carpeta. Lo copia a la siguiente VideoN y conserva el original. Si ya está dentro de una carpeta VideoN de VideosContraplano, lo reutiliza.
+Usar imagen existente permite seleccionar por separado una carpeta VideoN y un archivo dentro de ella.
+JPG y WebP se conservan; PNG y otros formatos compatibles se convierten a WebP para WordPress. Nunca sobrescribe otro archivo existente.
+La vista previa muestra la imagen elegida. Puedes escribir o cambiar tu título manual después de elegirla.
+
+WORDPRESS Y MRC
+El proceso muestra paso actual y tiempos en el panel y CMD. El puntaje espera al menos 12 segundos y 5 segundos sin cambios antes de usarlo.
+MRC selecciona Zona Norte después de esperar a que el formulario esté listo y transcurran 2 segundos. Filtra solo cuando la lista tiene opciones cargadas.
+Completa el título de la entrada, URL pública, URL de imagen, descripción, puntaje SEO y ambas imágenes SEO con la misma imagen.
+El título se escribe con teclado de Windows para que Flutter actualice el formulario. Los selectores de imagen también utilizan el preparador.
+Mantén la pestaña del reporte en primer plano y el inspector del navegador cerrado. No cambies de aplicación mientras escribe o selecciona archivos.
+Deja abiertas la entrada, la pestaña MRC Editor y el reporte. MRC Editor debe permanecer abierto para validar la sesión.
+La URL Podcast y las redes sociales quedan para ti. La automatización no pulsa Generar reporte.
+
+OLLAMA Y CONEXIÓN LOCAL
+Requiere Ollama abierto con qwen3.5:9b. La extensión envía sus solicitudes a través del preparador autenticado, evitando el rechazo HTTP 403 del origen de extensión. No es necesario cambiar OLLAMA_ORIGINS.
+Ollama ayuda con metadatos SEO y descripciones. En Automático también puede acortar párrafos largos; en Manual se conserva el cuerpo elegido.
+La descripción se revisa para evitar cortes a mitad y lenguaje figurado conocido. Si Ollama falla, usa una oración completa de la fuente o el título como respaldo y lo informa en CMD.
+CMD debe mostrar Preparador v2.70.0 iniciado desde la ruta correcta y Extensión v2.70.0 conectada al preparador.
+Si la conexión falla, abre de nuevo la entrada desde el preparador; recargar un reporte antiguo no transmite una nueva sesión.
+
+REQUISITOS
+Python 3, Pillow con WebP, Opera con la extensión y sesión iniciada en WordPress.
+Conserva Contraplano_Selector_Archivo.py junto al preparador.
+
+GUARDADO MANUAL v2.70.0
+Separa colocar los textos de confirmar su guardado. No espera indefinidamente a savePost: consulta el borrador real en WordPress y solo continúa si ID, estado borrador, título y texto coinciden. Muestra hasta 30 segundos de espera del editor y hasta 45 segundos para confirmar el guardado. Si falla, conserva el ID y los textos y ofrece Recomprobar este borrador en la misma pestaña, sin reinsertar los párrafos ni crear otra entrada. Puede recuperar el borrador tras recargar el editor si se conserva la orden manual de esa pestaña. No abre otra entrada si ya conoce el ID de esta ejecución. Para aplicar el arreglo, sustituye los cuatro archivos de la extensión, recárgala en Opera y recarga la pestaña de WordPress. Si ves los textos y Guardar como borrador está disponible, guarda esa misma entrada antes de recargar.
+
+PALABRAS CLAVE AUSENTES v2.71.0
+Durante la preparación comprueba el panel Palabra clave objetivo y el estado de Rank Math. Conserva las palabras existentes; si están guardadas pero el panel está vacío, intenta restaurar su visualización. Si está vacío, genera una palabra clave principal y hasta cuatro secundarias, relacionadas con el texto fuente y sin duplicados. Verifica que aparezcan las etiquetas en Tagify y que el estado de Rank Math las conserve antes de continuar al snippet. No cambia el cuerpo ni el título visible. Se aplica a Manual y Automático cuando realizan la preparación; las entradas ya publicadas mantienen la omisión de reescritura y preparación.
+
+ABRIR RANK MATH CON PALABRAS VACIAS v2.72.0
+Distingue un panel abierto con campo vacío de un panel cerrado. Solo pulsa el botón Rank Math si aria-expanded y aria-pressed no indican que esté abierto; selecciona General si hace falta y espera a que exista el campo Palabra clave objetivo. No requiere etiquetas existentes para dar por cargado el panel. Después comprueba o genera las palabras y confirma los nodos actuales tras los cambios de React.
+
+ELEGIR IMAGEN DE UNA ENTRADA EXISTENTE v2.73.0
+En Imagen selecciona el archivo local. En WordPress, sección Imagen de la entrada, elige:
+- Añadir solo si falta (predeterminado): conserva la imagen principal existente. Si no tiene imagen y has seleccionado un archivo local, lo coloca al inicio y lo establece como destacada.
+- Reemplazar la imagen existente: utiliza el archivo seleccionado para sustituir la primera imagen de la noticia y su imagen destacada. Si no tenía imagen, la añade. Las demás imágenes y el texto se conservan. El archivo anterior no se elimina de la biblioteca.
+Si seleccionas Reemplazar, el preparador exige un archivo antes de abrir una entrada existente.
+La operación de imagen también se aplica en entradas con 83+ o ya publicadas, omitiendo el resto de la preparación. Si ya estaba publicada, guarda y verifica este cambio de imagen manteniendo su estado publicado; la casilla Publicar automáticamente sigue controlando la publicación de borradores. MRC utiliza la nueva imagen.
+En borradores con ajustes pendientes sigue el flujo de guardado y publicación elegido.
+Las pestañas Imagen y WordPress ahora tienen desplazamiento vertical para acceder a todas las opciones.
+
+PALABRA CLAVE DENTRO DEL CUERPO v2.74.0
+La selección utiliza el texto de los párrafos actuales, separado del título de WordPress. La principal debe aparecer literalmente al inicio del cuerpo y las secundarias dentro del cuerpo. Rechaza propuestas que solo aparezcan en el título, que cambien acentos o el orden de palabras, o que empiecen demasiado tarde. La versión 2.75.0 sustituye el respaldo automático por una revisión semántica y deja la selección pendiente si no encuentra una frase adecuada. Si la principal actual incumple estas condiciones, la vuelve a seleccionar; elimina secundarias ajenas al cuerpo y conserva las válidas. No introduce la palabra clave reescribiendo tu noticia manual. Antes de reparar vuelve a comprobar que la palabra clave no haya cambiado durante el proceso. Las entradas ya publicadas mantienen la omisión de preparación general.
+
+RELEVANCIA DE LA PALABRA CLAVE v2.75.0
+Ollama debe leer el cuerpo completo e identificar el hecho central antes de proponer una frase nominal literal que lo represente. Se prohíben introducciones genéricas, fechas sueltas, temas secundarios y frases cortadas. Una segunda consulta revisa relevancia, completitud y genericidad de la propuesta; las reglas de presencia literal siguen siendo obligatorias. Reintenta una vez si falla la selección o la revisión. Si no pasa o Ollama está apagado, informa Palabra clave pendiente de revisión y conserva el texto. No hay respaldo que tome unas palabras del inicio al azar. Los artículos cortos pueden utilizar una frase central del cuerpo aunque no esté en las primeras líneas, según la excepción de Rank Math para textos de hasta 300 palabras. La revisión con IA puede equivocarse y no sustituye tu revisión editorial.
+
+PALABRAS CLAVE Y DENSIDAD v2.76.0
+Solicita entre 3 y 5 frases pertinentes, presentes en el cuerpo y aprobadas por una segunda revisión de Ollama. Si existen menos de tres, conserva las válidas y propone completar la lista. Si no hay suficientes frases pertinentes, informa que requiere revisión; no inventa ni modifica el texto manual. Rank Math describe 1–1,5 % como orientación, no como densidad perfecta. Su análisis considera palabras clave y combinaciones; el número de frases no equivale al porcentaje. La aplicación no fuerza repeticiones ni asegura una puntuación.
+
+OLLAMA Y PALABRAS CLAVE v2.77.0
+Si Ollama no está abierto, muestra una indicación clara para abrirlo. La revisión evita rechazar una expresión temática válida solo porque no contiene el lugar o el sujeto, siempre que sea pertinente, no genérica y no esté cortada. Sigue exigiendo 3 a 5 frases presentes en el contenido y aprobadas. Para reintentar en el mismo borrador, recarga esa pestaña y utiliza Iniciar preparación de esta entrada, conservando las opciones guardadas de esa sesión.
+
+DIAGNOSTICO DE PALABRAS CLAVE v2.78.0
+Si la propuesta no aparece literalmente en el cuerpo, si aparece demasiado tarde o si es genérica, indica la condición específica. No utiliza la justificación optimista de Ollama como motivo de rechazo. Intenta obtener de tres a cinco palabras, pero si solo puede validar una o dos pertinentes, las conserva e informa que se puede completar la lista manualmente. No reescribe el texto manual ni inventa palabras para alcanzar una cantidad.
+
+LONGITUD DE PALABRA CLAVE v2.79.0
+La frase principal puede tener hasta 48 caracteres y 10 palabras. El límite deja espacio en el título SEO de 60 caracteres. Si supera el límite, el mensaje informa longitud y máximo exactos. Las verificaciones de pertinencia, presencia literal y revisión permanecen activas.
+
+REINTENTOS DE PALABRAS CLAVE v3.1.9
+Ollama tiene hasta tres intentos para elegir y revisar palabras clave. Cada reintento incorpora el motivo anterior y usa una variación moderada. También reintenta errores temporales o respuestas mal formadas. El límite total es 150 segundos; CMD muestra cada intento. Si no obtiene una opción válida, deja el paso pendiente con el último motivo, conserva el borrador y no modifica el texto para forzar palabras clave.
+
+DESCARGA COMPATIBLE v3.1.9
+Reintenta hasta tres veces las desconexiones del servidor, con identificación alternativa. Se aplica al artículo y a su imagen. Mi Radio: reconoce entry-content y el título visible, y elige la imagen de la noticia.
+
+
+EQUIPO Y CATEGORÍAS v3.1.9
+En WordPress elige la categoría; reemplaza las categorías actuales. El bloque MRC copia esa selección, pero puedes cambiarlo de forma independiente. Escribe un nombre existente si no figura entre las sugerencias.
+Las preferencias se guardan en Contraplano_Configuracion.json y se conservan al actualizar.
+
+INSTALACIÓN INICIAL DEL EQUIPO
+1. Extrae el ZIP en una carpeta fija y conserva todos sus archivos.
+2. Carga la extensión descomprimida desde la subcarpeta Contraplano_Autocompletar_Extension de ESA misma carpeta. No uses otra copia.
+3. El canal HTTPS oficial viene configurado. No necesitas una carpeta OneDrive para este canal.
+4. En Equipo puedes revisar el resultado de la última comprobación. Conserva el canal oficial salvo que tu responsable indique otro.
+5. Abre siempre Abrir_Preparador_Contraplano.bat. Comprobará el canal antes de iniciar; sin conexión conserva la versión instalada. Si el programa ya está abierto, no se actualiza durante su uso: ciérralo y vuelve a abrirlo.
+6. La extensión se recarga automáticamente al abrir la entrada desde el preparador cuando su carpeta recibió una versión nueva. Este enlace debe abrirse con la extensión instalada desde la carpeta fija indicada.
+7. Cada equipo necesita Python, Pillow, su sesión de WordPress y Ollama con qwen3.5:9b para las funciones que utilizan IA. Los permisos de publicación dependen de la cuenta de WordPress.
+
+PUBLICAR VERSIONES (RESPONSABLE)
+El responsable ejecuta Publicar_Actualizacion_Contraplano.py. Crea el ZIP con SHA-256, actualiza el espejo local de OneDrive y prepara work/contraplano-github-pages. Después debe hacer commit y push de ese repositorio a GitHub (canal oficial, leido desde raw.githubusercontent.com). Preparar los archivos localmente NO los distribuye por Internet. Hay que confirmar la descarga directa del feed y su ZIP antes de anunciar una actualización.
+El actualizador solo reemplaza archivos del programa, conserva las preferencias e intenta restaurar los archivos anteriores si falla la instalación. No descarga ni ejecuta código si el paquete o sus versiones no coinciden con el canal.
+
+INSTALADOR PARA COMPAÑEROS v3.1.9
+Entrega Contraplano_Instalador_v3.1.9.exe. Instala para el usuario actual, incluye Python/Tk/Pillow y crea accesos en Escritorio e Inicio. No necesita instalar Python por separado ni permisos de administrador. Compatible con Windows 10/11 de 64 bits.
+Al abrir por primera vez se muestra un asistente con tres pasos: activar la extensión, preparar Ollama y elegir el canal compartido. La extensión requiere activar Modo de autor/desarrollador y Cargar descomprimida en el navegador; el asistente abre la pantalla y copia la ruta correcta. Cada compañero inicia sesión en WordPress con su propia cuenta.
+Ollama y su modelo no están incrustados en el instalador: son descargas grandes. El asistente abre la descarga oficial de Ollama y permite descargar qwen3.5:9b con progreso cuando Ollama esté funcionando.
+Puedes repetir el asistente desde Inicio > Contraplano > Configurar equipo. La IA se reutiliza cuando ya existe. Las actualizaciones se comprueban al abrir el acceso directo. Si ya tenías una instalación anterior por ZIP, instala esta versión una vez y carga la extensión desde la carpeta instalada; evita usar ambas copias.
+El desinstalador quita el programa y sus accesos directos. Conserva las preferencias personales; no elimina imágenes, videos ni el modelo de Ollama. Cada equipo requiere conexión a Internet para consultar el canal HTTPS oficial; las fuentes personalizadas siguen disponibles.
+
+PREPARACIÓN AUTOMÁTICA v3.1.9
+En el asistente pulsa Preparar todo automáticamente. Descarga un navegador dedicado de Chrome for Testing desde Google, instala Ollama desde su instalador oficial si falta y descarga qwen3.5:9b. Comprueba la firma de Ollama antes de ejecutarlo. El navegador Chrome for Testing se obtiene del bucket oficial de Google por HTTPS y se comprueba con la suma CRC32C que entrega Google. Reutiliza el servicio y el modelo ya instalados. Requiere Internet y varios GB para la IA.
+El navegador dedicado abre las noticias con la extensión cargada mediante la opción admitida por Chrome for Testing. El programa conserva su perfil dentro de PerfilNavegador; cada persona inicia sesión con su propia cuenta. No importa contraseñas, perfiles ni datos de Opera/Chrome existentes. Las páginas se abren desde el preparador en este navegador al elegir la preparación automática. La alternativa manual de la extensión sigue disponible para el navegador habitual.
+El programa comprueba diariamente el catálogo estable del navegador; si hay una versión nueva la descarga para la próxima apertura. Si el navegador sigue abierto, cierra sus ventanas y vuelve a abrir desde Contraplano para usar la nueva versión. Si no hay conexión, conserva la versión disponible.
+El asistente muestra el progreso de descargas e instalación y permite reintentar. También se abre desde Equipo > Configurar navegador e IA o desde Inicio > Contraplano > Configurar equipo. El instalador principal sigue sin requerir instalar Python. La extensión del navegador habitual conserva la activación manual; el método automático utiliza el navegador dedicado para el trabajo de Contraplano.
+La desinstalación conserva el perfil del navegador, las descargas y los modelos de Ollama, además de las preferencias, porque contienen datos del usuario.
+
+NAVEGADOR PERSONAL E ICONO v3.1.9
+En Configurar equipo elige Usar mi navegador habitual y selecciona Opera, Chrome o Edge. Si no se detecta, usa Elegir ejecutable. La preferencia se conserva y las entradas se abren explícitamente en ese navegador, sin añadir parámetros de perfil ni cargar extensiones por línea de comandos.
+Pulsa Activar extensión una sola vez para abrir el administrador de extensiones y copiar la carpeta de Contraplano. Activa Modo de autor/desarrollador > Cargar descomprimida y pega la ruta. El instalador no fuerza políticas ni modifica la configuración de seguridad del navegador.
+Preparar todo automáticamente respeta tu elección: con navegador habitual instala únicamente la IA; con el dedicado prepara también el navegador. Puedes cambiar después desde Equipo > Configurar navegador e IA. El navegador dedicado sigue siendo opcional.
+El logotipo proporcionado se utiliza como icono del ejecutable, instalador, desinstalador y ventanas. Reinstala con el nuevo instalador para actualizar los iconos de los accesos directos. La actualización de scripts permite recibir el nuevo icono de las ventanas conservando preferencias.
+
+ASISTENTE VISUAL v3.1.9
+Nueva vista con tarjetas de navegador, herramientas y actualizaciones. El panel lateral muestra estados separados de navegador, extensión, Ollama y modelo. La barra representa el avance de la descarga actual cuando se conoce el porcentaje; usa animación mientras prepara o instala. Los controles se bloquean durante la preparación y se habilitan al terminar o fallar. Los detalles se consultan en Ver registro de preparación.
+Los mensajes del modelo se muestran en español; los errores extensos quedan completos en el registro. El botón Guardar y continuar permanece accesible y la zona central permite desplazamiento en pantallas pequeñas.
+
+PREPARADOR REORGANIZADO v3.1.9
+Elige una de tres tareas al iniciar: Desde un enlace, Escribir mi noticia o Continuar una entrada. Cada tarea muestra su campo de origen y sus controles. Continuar requiere pegar una URL de edición válida; un campo vacío nunca inicia el humanizador. El enlace se conserva para poder retomar la misma entrada.
+Publicación es la primera pestaña lateral: categoría, bloque MRC, publicación automática y reporte automático. Imagen agrupa vista previa, selección de archivos y carpetas VideoN; las opciones de conservar/reemplazar aparecen al continuar una entrada. Equipo reúne navegador, IA y actualizaciones.
+El editor muestra el contador de palabras y el acceso rápido al estado de la imagen. El pie mantiene un resumen de categoría, publicación y MRC. La opción de humanizar manualmente aparece junto al contenido solo en el modo manual. Las tareas se bloquean mientras se importa una noticia.
+
+DESTINO DE IMÁGENES POR PERSONA v3.1.9
+En Imagen > Guardar en este equipo elige Cambiar carpeta de destino. Puedes guardar directamente allí o activar Crear carpetas VideoN. Se guarda en las preferencias locales y no se distribuye a los compañeros con las actualizaciones.
+Si ya existe la carpeta VideosContraplano usada por versiones anteriores, conserva esa ruta y su numeración. En equipos nuevos, el valor inicial es Imágenes (Pictures)/Contraplano, guardando directamente sin VideoN. Cada persona puede cambiar ambos ajustes.
+Elegir imagen de mi PC prepara una copia en el destino elegido. Si ya está en ese destino, o en una de sus carpetas VideoN cuando ese modo está activo, se reutiliza. Usar imagen sin moverla permite elegir un archivo de cualquier carpeta para reutilizarlo; si requiere conversión, crea un WebP al lado y conserva el original.
+Las descargas no sobrescriben imágenes diferentes con el mismo nombre. Al cambiar el destino, la siguiente descarga se guarda en la carpeta nueva. No se trasladan ni eliminan las imágenes ya seleccionadas o guardadas en el destino anterior.
+
+CATEGORÍAS Y BLOQUES v3.1.9
+Listas ampliadas con los bloques facilitados: Ambiental, Ciencia y Tecnología, Concón, Cultural, Curiosidades, Deportes, Destacados, Economía, Educación, Empresariales, Famosos, Gaming: Cultura Gamer, Gaming: Videojuegos y Zona Norte. Se puede escribir otro nombre existente.
+Ambas listas tienen una opción vacía. En una instalación nueva empiezan vacías. Se guarda la selección al elegir o al salir del campo, y se restaura al reabrir. El bloque MRC vacío se conserva vacío; la extensión no lo reemplaza por Zona Norte ni por la categoría elegida.
+Al cambiar expresamente la categoría, el bloque la acompaña si estaba vacío o coincidía con la categoría anterior; un bloque distinto se conserva. Abrir la aplicación o salir del campo sin cambiar la categoría no rellena un bloque que dejaste vacío.
+Para continuar se requiere una categoría. El bloque MRC es obligatorio solo cuando está activado MRC automático.
+
+DESCARGA DE MODELO Y ERRORES DE RED v3.1.9
+Se reintenta la descarga del mismo modelo hasta tres veces ante errores de DNS o interrupciones de red, esperando 5 y 15 segundos entre intentos. No reinstala Ollama ni elimina los archivos parciales del modelo.
+El aviso lookup/no such host indica que la red no pudo resolver el servidor de descarga. Si persiste, el responsable de red debe revisar DNS, proxy o acceso al almacenamiento r2.cloudflarestorage.com de Ollama. Los reintentos no solucionan una restricción de red permanente ni cambian la configuración del sistema.
+Los mensajes son breves y en español; el detalle técnico queda en consola con las consultas de las URL firmadas ocultas. Errores de permisos o de espacio no provocan reintentos repetidos de descarga. Cancelar la preparación evita nuevos intentos.
+
+MÉTRICAS Y ALTERNATIVAS v3.1.9
+El asistente muestra bytes descargados (MB/GB decimales), total conocido, velocidad y tiempo estimado. La velocidad se calcula a partir de cambios observados y necesita muestras iniciales; no cuenta como velocidad de red los bytes que Ollama ya tenía guardados. Si no hay avance informado durante 15 segundos, muestra En espera. El tiempo corresponde al archivo o parte actual, no a toda la instalación.
+Ollama informa capas/archivos: se muestra la parte actual y un acumulado conocido. Al terminar se muestra el total informado por Ollama. Las descargas del navegador y del instalador también tienen métricas; estas descargas de archivos pueden volver a empezar si se interrumpen.
+En Alternativas puedes reintentar el modelo, copiar el comando ollama pull qwen3.5:9b, exportar un modelo completo a una carpeta o importar esa copia en otro equipo. Exporta desde el equipo donde qwen3.5:9b ya está completo, pasa la carpeta Contraplano_Modelo_qwen3.5_9b mediante un disco externo y elígela al importar. Se copian solo los archivos necesarios de ese modelo, con verificación SHA-256. No incluye otros modelos ni sustituye la instalación de Ollama. Se usa OLLAMA_MODELS del entorno actual o la carpeta personal .ollama/models si no está definida. En instalaciones personalizadas comprueba que coincide con el directorio que utiliza el servidor Ollama.
+El manifiesto se copia al final; si un archivo falla la verificación, no se registra un modelo incompleto. No se sobrescriben archivos existentes que no coincidan con su digest. Los archivos completos ya presentes se comprueban y reutilizan al repetir la transferencia.
+Al reintentar una descarga del mismo modelo, Ollama puede reutilizar capas y partes conservadas. No garantiza retomar el porcentaje exacto: algunos fragmentos incompletos pueden repetirse, y un reinicio de Ollama puede perder parte del progreso según su versión. Mantén Ollama abierto durante una descarga larga. El preparador no elimina los archivos parciales del modelo ni modifica DNS/proxy para reintentar.
+
+EXTENSIONES DEL NAVEGADOR v3.1.9
+Al guardar la configuración inicial de un navegador personal (o cambiar su ejecutable), se abre su página de extensiones y se copia la carpeta local de la extensión. La activación sigue siendo manual. También puedes abrirla desde Equipo > Abrir extensiones de mi navegador o desde el asistente. No se abre sola en cada inicio ni se considera instalada por abrir ese administrador. El navegador dedicado carga la extensión automáticamente.
+
+CONFIGURACIÓN MÁS CLARA v3.1.9
+El navegador detectado se indica sin pedir buscar archivos. Localizar Opera/Chrome/Edge (.exe) explica que se elige el programa instalado que abre ese navegador, no su instalador. Las opciones distinguen el navegador habitual del navegador que descarga Contraplano; la extensión y el acceso a WordPress incluyen instrucciones.
+
+GUÍA DE HERRAMIENTAS v3.1.9
+Debajo de los botones de preparación se explica qué hace cada uno. Preparar equipo/navegador e IA es el punto de inicio; su explicación cambia según el navegador elegido. Comprobar solo consulta el estado; Solo IA prepara Ollama/modelo sin cambiar el navegador; Alternativas permite reintentar, importar o exportar el modelo.
+
+ESTADOS DEL EQUIPO v3.1.9
+El asistente comprueba al abrir, al cambiar de navegador, con Comprobar y cada 8 segundos cuando no hay una preparación en curso. Distingue navegador encontrado, archivos completos de la extensión, conexión reciente confirmada, Ollama respondiendo y modelo disponible. Tener la carpeta o abrir Extensiones no confirma la activación. La conexión se confirma al recibir una solicitud autenticada del navegador configurado desde el preparador; se indica hace cuántos segundos y se vuelve a pedir comprobarla tras 2 minutos sin confirmación. No equivale a supervisión permanente del navegador. Si Ollama no responde pero está instalado, se indica que hay que iniciarlo. Las comprobaciones no instalan ni descargan nada. El panel Siguiente paso indica qué hacer.
+
+ABRIR EXTENSIONES v3.1.9
+En Opera se abre una nueva ventana y se usa Ctrl+Mayús+E. Solo se envía el atajo si la ventana nueva está activa y su proceso pertenece a la instalación elegida; se espera el título Extensiones/Extensions. Si no se confirma, se muestra el paso manual. Chrome y Edge reciben su dirección interna con --new-tab. No se activa ninguna extensión automáticamente en navegadores personales.
+
+EXTENSIONES EN CHROME Y EDGE v3.1.9
+Chrome y Edge también verifican su nueva ventana y el título Extensiones/Extensions. Se escribe chrome://extensions/ o edge://extensions/ dentro del navegador con Ctrl+L y se pulsa Intro, sin usar el portapapeles. Si no se confirma la página, se indica el paso manual. Se conserva el perfil propio al usar el navegador dedicado de Contraplano. No se envían teclas si la ventana no pertenece a la instalación seleccionada o no está activa.
+
+AVISO VISIBLE TRAS ABRIR EXTENSIONES v3.1.9
+Las instrucciones y errores de Abrir extensiones se muestran por delante del navegador tanto desde el asistente como desde Equipo. El preparador se eleva temporalmente mientras el aviso está abierto; al cerrarlo recupera su orden normal y no queda siempre encima.
+
+LOCALIZAR NAVEGADOR SOLO SI FALTA v3.1.9
+El botón Localizar Opera/Chrome/Edge (.exe) queda deshabilitado cuando ya se encuentra el navegador elegido. Se vuelve a comprobar al cambiar de navegador, al actualizar los estados y al terminar una preparación, incluso si falla. Abrir extensiones y WordPress siguen disponibles cuando no hay una tarea en curso.
+
+RUTA YA COPIADA AL PORTAPAPELES v3.1.9
+El aviso de la extensión dice explícitamente que la ruta YA está copiada al portapapeles y explica cómo pegarla con Ctrl+L y Ctrl+V en el selector de carpetas. Se muestra lo mismo desde Equipo y desde el asistente.
+
+INICIO DE SESIÓN v3.1.9
+El botón Iniciar sesión en Contraplano abre https://contraplano.cl/ccpentryp/ en el navegador elegido. La sesión es necesaria para que WordPress reconozca la cuenta y autorice crear o editar noticias, subir imágenes y guardar cambios. Cada persona inicia sesión con su cuenta en ese mismo navegador. El programa utiliza sus permisos existentes y no los amplía.
+
+ACCIONES CLARAS EN LA SECCIÓN 02 v3.1.9
+Cada botón se muestra en una fila con su explicación al lado y ejecuta una acción. Instalar o iniciar la IA prepara Ollama y el modelo para tu navegador habitual; Instalar navegador e IA también descarga el navegador dedicado. Revisar qué está listo solo consulta el estado. Resolver una descarga fallida abre las opciones de recuperación. Instalar solo la IA aparece únicamente con el navegador dedicado, para evitar duplicar acciones en modo navegador habitual. El panel informa la acción en curso.
+
+INDICADOR VISUAL DE LA ACCIÓN v3.1.9
+En la sección 02, el último botón activado queda en verde oscuro con texto blanco y borde marcado. La marca persiste mientras trabaja, incluso cuando se bloquean los demás controles. Un texto indica Activaste, En curso, Terminó o Se detuvo. Al pulsar otra acción, la marca cambia de botón; las comprobaciones automáticas no cambian la acción marcada.
+
+ACTUALIZAR CON EL PROGRAMA CERRADO v3.1.9
+Antes de copiar archivos, el instalador comprueba si Windows permite reemplazar Contraplano.exe. Si está bloqueado, pide terminar las tareas, cerrar el preparador y las ventanas de configuración y Reintentar. No cierra procesos automáticamente ni ofrece omitir ese archivo. En instalación silenciosa se detiene con código 10 antes de copiar archivos. No hace falta cerrar el navegador ni Ollama.
+
+ACCESO Y EXPLICACIÓN AGRUPADOS v3.1.9
+Iniciar sesión en Contraplano aparece alineado a la izquierda con su explicación justo debajo, en un bloque propio separado del botón Localizar navegador.
+
+ACENTOS DEL INSTALADOR v3.1.9
+El instalador se compila con entrada UTF-8 explícita y su fuente NSIS conserva la marca de codificación. Así se muestran correctamente instalación, extensión, sesión y demás textos con acentos.
+
+PALABRAS CLAVE EN NOTICIAS LARGAS v3.1.9
+Se calcula la zona inicial sobre el cuerpo completo antes de recortar el contexto enviado a Ollama. La IA recibe frases literales de esa zona para elegir la principal por identificador, sin juntar palabras separadas. Se conserva la revisión semántica y los tres intentos: si no hay una frase válida y pertinente, queda pendiente sin reescribir la noticia ni elegir una introducción genérica.
+
+RESPETAR EL ANÁLISIS DE RANK MATH v3.1.9
+La palabra clave existente solo se reconsidera si Rank Math confirma un fallo de presencia en el inicio o el cuerpo. Si aprueba, o no se pudo leer su evaluación, se conserva sin volver a elegir una principal con Ollama. Los párrafos se comprueban tanto en estado correcto como de error. Solo se divide el bloque que remarca el botón del ojo, uno por uno, y se revisa otra vez el resultado. Sin remarcado no se buscan otros bloques por cantidad de palabras. En modo manual se avisa del párrafo largo sin reescribir el texto entregado.
+
+BLOQUES DEL EQUIPO v3.1.9
+Los selectores de categoría y bloque incluyen 36 sugerencias a partir de las asignaciones del equipo. Se añaden Cultura, Empresarial, Farándula / Famosos, Gaming, IA / Ciencia y Tecnología, Inseguridad, Internacional, Legislativas, Mascotas, Opinión / Otros, Otros, Otros / Trending, Puchuncaví, Quintero, Radio, Región Metropolitana, Reñaca, Salud, Valparaíso, Viña del Mar, Zapallar y Zona Sur. Se conservan las opciones anteriores, la opción vacía y las preferencias personales. Son sugerencias: no se crean categorías en WordPress ni bloques en MRC; el destino debe existir con ese nombre. Se puede escribir un nombre distinto en los selectores. No se distribuyen los datos personales de la tabla de origen.
+
+LEER EL REMARCADO DE RANK MATH v3.1.9
+Se lee primero el mark.annotation-text-rank-math-annotations existente para no ocultarlo al pulsar el ojo. Se recorren los iframes del editor y se admiten párrafos sin data-type/data-block mediante una coincidencia única entre el texto marcado y los bloques Gutenberg. No se buscan otros párrafos por longitud. Se excluyen encabezados y coincidencias ambiguas. Antes de reemplazar se confirma que el párrafo no cambió mientras la IA lo revisaba.
+
+EXTRACCIÓN DE NOSTÁLGICA v3.1.9
+Se conserva el cuerpo principal seleccionado cuando otras tarjetas de noticias o contenedores anidados reutilizan entry-content. Estos contenedores ya no borran el artículo ni agregan noticias relacionadas. Comprobado con la noticia de los tres detenidos en Vallenar: seis párrafos completos, título e imagen.
+
+DESCRIPCIÓN INFORMATIVA PARA MRC v3.1.9
+Ollama debe resumir quién hizo qué, dónde y los resultados o hallazgos concretos. Se rechazan titulares copiados con una fecha, lenguaje figurado y cifras nuevas. Una segunda revisión comprueba que el resumen sea informativo, completo y respaldado por la fuente; hay dos intentos. Si falla, solo se permite una oración informativa completa extraída de la noticia. Nunca se usa el título o una descripción genérica como sustituto. Sin una alternativa válida, se informa Descripción pendiente y se completan los demás campos sin vaciar una descripción manual.
+
+CONFIRMAR EL BORRADOR GUARDADO v3.1.9
+El guardado se solicita una vez y se consulta por fases durante un máximo de 90 segundos, con avisos de progreso. Se verifica en WordPress el ID, estado, título, contenido, extracto, slug explícito, imagen destacada, categorías, etiquetas y metadatos disponibles. Un indicador local de cambios pendiente no impide confirmar si el servidor ya devuelve los valores esperados. Se respetan autoguardados y bloqueos; no se espera indefinidamente a savePost. Solo se permite un segundo intento sobre la misma entrada si pasan 35 segundos sin guardado activo. Cambios concurrentes, fallos de permisos o discrepancias mantienen la publicación y MRC bloqueados. No se recrea la entrada ni se vuelven a insertar imágenes para confirmar el guardado.
+
+ETAPAS REALES DE INSTALACIÓN DE OLLAMA v3.1.9
+Comprobando instalación ya no permanece fijo durante todo el proceso. Se distinguen comprobar el servicio, descargar el instalador, verificar la firma digital, instalar e iniciar Ollama. Durante la instalación se informa el tiempo cada 15 segundos, con límite de 20 minutos. La firma tiene un límite de 90 segundos y un mensaje claro si no termina. El inicio del servicio usa un plazo real de 60 segundos y avisos cada 5 segundos, además del tiempo de la última consulta en curso. La descarga del modelo sigue siendo una etapa separada con sus métricas. No se descargan ni instalan programas durante las pruebas.
+
+RECUPERAR EL PANEL DE RANK MATH v3.1.9
+Se reconoce el botón por etiquetas, título, aria-controls y su icono o puntaje. Si está oculto o desanclado, se intenta abrir la barra lateral mediante las API de WordPress. Si el panel ya está abierto en otra pestaña, se vuelve a General sin alternarlo ni cerrarlo. Se esperan sus campos hasta 35 segundos y se reintenta si el panel se cerró durante la apertura. La revisión de párrafos reutiliza este acceso. Si Rank Math no está disponible para el editor o la cuenta, se muestra un diagnóstico explícito. No se activa el plugin ni se cambian permisos.
+
+MRC PARA ADMINISTRADORES Y REPORTEROS v3.1.9
+Desde WordPress se detecta el enlace MRC Admin (admin.php?page=mrc-reportes-config) o MRC Editor (admin.php?page=mrc-reportes) disponible en el menú. En la página correspondiente se espera el botón mrc-open-admin o mrc-open-reporter visible y habilitado; si ambos están disponibles se prioriza el de administrador. Se conserva la pestaña de origen y se usa el botón real para abrir la sesión. En mode=admin se espera el formulario de noticias con Título y URL Noticia antes de autocompletar; si solo hay un panel administrativo se indica abrir Reporte de Noticias y reintentar. No se modifican los roles o permisos ni la configuración del módulo.
+
+
+ACTUALIZACIONES 3.1.9
+Canal HTTPS oficial: https://raw.githubusercontent.com/eliaz9toon/contraplano-actualizaciones/main/version.json
+Se consulta al abrir el preparador; Equipo muestra el resultado. Conserva tus preferencias. Las instalaciones antiguas necesitan instalar esta version una vez. El canal debe permitir descargas sin inicio de sesion antes de distribuirlo.
+Las fuentes personalizadas y la opcion de desactivar actualizaciones se conservan. La antigua ruta OneDrive predeterminada migra al canal oficial.
+
+ACTUALIZACION MANUAL 3.1.9
+En Equipo > Actualizaciones pulsa Buscar actualizaciones. Si hay una nueva aparece Instalar VERSION y reiniciar. Termina cualquier proceso de WordPress/MRC y envia o copia los textos pendientes antes de aceptar. La comprobacion manual funciona aunque Actualizar al abrir este desactivado; respeta esa preferencia. Si falla la descarga conserva la version instalada.
+
+INSTALADOR 3.1.9
+Detecta la version instalada desde Contraplano_version.json. La bienvenida y el resumen antes de copiar archivos distinguen Instalar, Actualizar y Reinstalar. Muestra version y carpeta de destino, conserva preferencias y evita reemplazar una version mas reciente por una antigua. Si cambias de carpeta vuelve a comprobar ese destino.
+
+ASISTENTE 3.1.9
+El paso 02 destaca la extension como obligatoria. Ya viene incluida, no se descarga aparte. En navegador habitual hay que cargar la carpeta y activarla, y confirmar los pasos antes de continuar. Esa confirmacion NO sustituye la conexion autenticada de la extension. En navegador dedicado se carga automaticamente.
+
+ASISTENTE 3.1.9
+Las instrucciones para cargar la extension aparecen en una ventana independiente que puedes mover junto al selector. Selecciona la carpeta Contraplano_Autocompletar_Extension (donde esta manifest.json), no un archivo dentro.
+
+ASISTENTE 3.1.9
+Las instrucciones para activar la extension permanecen en una ventana independiente, con ruta visible y boton para copiar. En Actualizaciones se indica que el canal oficial ya esta conectado y que solo se elige version.json cuando se usa otra carpeta compartida.
+
+PREPARADOR 3.1.9
+El enlace de la noticia se muestra como ejemplo gris dentro del campo. Al enfocarlo desaparece; pega el enlace completo y pulsa Obtener noticia.
+
+OLLAMA: REINTENTO DE CONEXIÓN 3.1.10
+Si la API local de Ollama rechaza la conexión, el preparador reintenta hasta tres veces (con pausas de 2 y 4 segundos) y lo indica en el CMD. Si persiste, la ventana de Ollama puede estar abierta pero el servicio API todavía no aceptar conexiones; espera que termine de iniciar y vuelve a completar el reporte.
+
+
+REINTENTO DE IMÁGENES MRC 3.1.56
+Si una imagen ya se cargó en IMG SEO Podcast o IMG SEO Noticia y reintentas el formulario en la misma pestaña, Contraplano reconoce esa carga y continúa con la otra imagen. No vuelve a seleccionar ni subir la que ya quedó puesta.
+
+
+OLLAMA 3.1.56
+Después de instalar Ollama, se cierra automáticamente su ventana de bienvenida. La preparación continúa en Contraplano y verifica el servicio local.
+
+DIAGNÓSTICO COMPARTIDO 3.1.56
+Equipo permite desactivar Enviar errores técnicos al equipo. El envío incluye solo identificador aleatorio del PC, versión, categoría y marcos de error (archivo/línea/función). No se envían mensajes completos, noticias, URLs, nombres, rutas personales ni credenciales. Hasta 200 pendientes locales, reintentos cada minuto, duplicados limitados y conservación central de 30 días. La consulta de registros se hace desde la cuenta del responsable mediante Sites. Receptor: https://contraplano-diagnostico-ec0311.quietbeech24.chatgpt.site
+
+RECUPERACIÓN MRC 3.1.56
+Ante conexión rechazada, intenta iniciar una vez el Ollama instalado en segundo plano; no instala ni descarga modelos. Al reintentar el mismo reporte conserva su descripción y los cambios manuales hechos a ella. Las imágenes se recuerdan por noticia e imagen; una vista previa reconocida permite continuar aunque el selector pierda su confirmación.
+
+GUÍA DE USO 3.1.56
+Pulsa Guía de uso en la parte superior del preparador. Incluye preparación del equipo, noticia desde URL, manual, entrada existente, imágenes, publicación, MRC y recuperación de errores. La ventana permite consultar cada tema con un índice y avanzar paso a paso mientras trabajas.
+
+COMPATIBILIDAD DEL ACTUALIZADOR 3.1.56
+Las versiones anteriores que rechazan la lista de archivos necesitan ejecutar una vez el instalador oficial. El actualizador nuevo permite módulos Python adicionales del programa, conserva la verificación SHA-256 y rechaza rutas arbitrarias, archivos personales, ejecutables y duplicados.
+
+GUÍA VISUAL 3.1.56
+Guía de uso oscurece la ventana y resalta cada zona con un cuadro explicativo breve. Avanza o retrocede con los botones o las flechas del teclado; Esc sale. Al terminar recupera la pestaña que estabas usando. La guía explica el modo elegido y no ejecuta tareas de noticias.
+
+GUÍA MÁS SIMPLE 3.1.56
+Los cuadros de la guía usan frases breves y explican qué elegir y qué hacer, con ejemplos.
+
+CORRECCIÓN DE CONFIGURACIÓN 3.1.56
+Se corrige el cierre al abrir la configuración inicial. Los errores de Ollama incluyen el tipo de excepción y código HTTP cuando existe; no se envían mensajes privados, URLs ni noticias.
+
+GUÍA PARA PREPARAR EL EQUIPO 3.1.56
+La pantalla de configuración también tiene Guía de uso: oscurece el fondo y explica navegador, cuenta, extensión, IA, avances y actualizaciones. Se mueve hasta cada sección y recupera la posición al terminar. La guía no inicia descargas ni instalaciones.
+
+REINICIAR OLLAMA SI TARDA 3.1.56
+Después de 90 segundos sin respuesta, intenta cerrar el Ollama de esta instalación y abrir su servicio en segundo plano. Verifica que responda y muestra un aviso para reintentar el paso pendiente. No repite el reinicio durante tres minutos. El límite también evita reinicios simultáneos desde varias solicitudes.
+
+AVISO DISCRETO DE ACTUALIZACIONES 3.1.56
+Una franja pequeña avisa cuando hay una versión nueva. Puedes actualizar cuando termines o cerrarla: no reaparece para esa versión y ese canal. Comprueba al abrir y cada 30 minutos sin instalar ni interrumpir tareas. Conserva la opción Actualizar al abrir y los canales personalizados. Buscar actualizaciones manualmente puede volver a mostrar el aviso.
+
+CONTINUAR SOLO CON HERRAMIENTAS LISTAS 3.1.56
+Guardar y continuar permanece deshabilitado mientras se comprueba el equipo, faltan herramientas o hay una descarga. El texto junto al botón explica qué falta. Requiere navegador, archivos de extensión, servicio Ollama y modelo. En navegador personal requiere completar el paso 02 o una conexión autenticada reciente; la casilla no sustituye la comprobación real de la conexión en WordPress. Antes de guardar se revisa otra vez el estado.
+
+QUÉ FALTA PARA CONTINUAR 3.1.56
+Junto al botón deshabilitado se indica qué paso falta y el nombre del botón que debes usar. Ver qué falta abre una guía visual solo de los pasos pendientes. Para la extensión explica el botón Activar extensión en mi navegador y la casilla de confirmación del paso 02. La ayuda desaparece cuando el equipo está listo.
+
+CONTADOR PRIVADO DE NOTICIAS 3.1.56
+Cuenta las noticias cuya publicación confirma WordPress dentro del proceso del programa. Excluye borradores y entradas ya publicadas al comenzar. Cada entrada cuenta una vez aunque se reintente o cambie de equipo. MRC no afecta a la publicación ya confirmada. Envía solo una clave transformada y la versión, sin títulos, texto, imágenes ni credenciales. Respeta Enviar datos técnicos al equipo y guarda pendientes para reenviar sin Internet. El responsable consulta el total en la cuenta privada de Sites. Empieza desde esta versión.
+
+ACTIVAR LA EXTENSIÓN PASO A PASO 3.1.56
+El botón de activar o abrir extensiones muestra una guía visual de cuatro pasos, adaptada a Opera, Chrome o Edge. Incluye una muestra de la carpeta, teclas de acceso, ruta visible y botón para copiarla con confirmación. La guía es independiente y permite mantenerla encima mientras trabajas en el navegador. Cerrar la guía no confirma activación: completa los pasos y comprueba la conexión desde el preparador.
+
+RECUPERACIÓN Y DIAGNÓSTICO 3.1.56
+Cancelar la preparación no genera un reporte de error. Ollama intenta arrancar también si ya no hay procesos activos y espera hasta 30 segundos. Solo se permite una generación local a la vez. Los reportes incluyen códigos técnicos fijos; los mensajes y textos privados no se transmiten.
+
+DIAGNÓSTICO AMPLIADO 3.1.56
+Los errores incluyen paso, espera, últimos ocho resultados, superficie editor/MRC, estado de carga y presencia de paneles. Solo se guardan códigos fijos y valores limitados. No se envían textos, URLs, rutas, contraseñas ni capturas.
+
+VIDEO BREVE 3.1.56
+Carga tu noticia desde un enlace o en modo manual. Abre Video · 30 segundos, junto a Noticia, y pulsa Generar título y guion con IA. Ollama prepara un título de hasta 9 palabras y un guion de 60 a 75 palabras. Puedes editar y copiar cada texto a Clipchamp. La duración es orientativa según la voz y velocidad. Si continúas una entrada existente, primero carga su texto mediante un enlace o en modo manual para generar el video. No se crea ni exporta un archivo de video.
+
+CORRECCIÓN DE GUIONES 3.1.56
+Formato JSON con esquema, hasta tres intentos con corrección dirigida y detección de respuestas cortadas. El objetivo sigue siendo 60 a 75 palabras; se acepta un margen de 55 a 80 y se muestra la duración estimada. El error final indica la condición que no pudo cumplir.
+
+TÍTULO DE VIDEO 3.1.56
+Si el guion es correcto y el título es largo, se conserva el guion y se corrige solamente el título. Si la IA no consigue un título breve, se usa el título fuente solo si ya es corto; de lo contrario el guion queda disponible y el título pendiente para escribirlo a mano.
+
+MARGEN DEL TÍTULO DE VIDEO 3.1.56
+Se siguen pidiendo títulos breves, pero se aceptan hasta 16 palabras y 120 caracteres sin corregirlos de nuevo. El guion y su duración mantienen sus reglas.
+
+GUION FUERA DE DURACIÓN 3.1.56
+Si tras tres intentos no alcanza la extensión objetivo, se conserva la propuesta completa más cercana y se avisa de su duración estimada. Puedes copiarla o editarla. Solo se conservan respuestas completas de 30 a 180 palabras; no se recortan oraciones automáticamente.
+
+REVISIÓN DE DATOS DEL GUION 3.1.56
+Antes de mostrar un guion, Ollama lo revisa contra la noticia original. Cada oración y el título deben traer un fragmento literal de respaldo; se comprueba que esté presente. Se pide corregir relaciones entre horarios y eventos, cifras y atribuciones, y evitar presentar hipótesis como hechos. Si no se confirma respaldo tras dos intentos, el guion queda pendiente. Esta revisión reduce errores, pero no sustituye revisar el contenido antes de publicarlo.
+
+LEER Y EDITAR EL GUION 3.1.56
+La sección Video permite desplazarse para ver el texto completo y conserva altura para el editor. Ampliar guion abre una ventana grande para leer y editar, con letra mayor y barra de desplazamiento. Los cambios en cualquiera de las dos vistas se sincronizan mientras el preparador esté abierto. Durante la generación se bloquea la edición; al terminar se habilita de nuevo.
+
+RECUPERACIÓN DEL EDITOR 3.1.56
+El snippet se cierra desde su propio cuadro, con reintento y Escape si hace falta. Se confirma que dejó de estar visible, aunque WordPress conserve su DOM oculto. Las etiquetas localizan el panel mediante aria-controls/aria-labelledby y pueden reabrir Ajustes de Entrada desde la API de WordPress. Se mantiene la revisión completa previa a publicar. Incluye también la lectura ampliada del guion de 3.1.38.
+
+DETECCIÓN Y REINTENTO MRC 3.1.56
+El formulario se detecta igual para admin y reportero. Se leen etiquetas del contenedor Flutter, aria-labelledby dentro de shadow roots y controles en capas internas abiertas. Reintentar activa la pestaña MRC y reactiva accesibilidad antes de buscar los campos. Si no puede leerlos, el aviso explica que pueden estar visibles aunque Flutter no los exponga. Al actualizar, recarga la pestaña MRC para sustituir el script antiguo antes de reintentar.
+
+GUÍA VISUAL DE VIDEO 3.1.56
+Guía de uso incluye seis pasos de video: generar, título, revisión del guion, duración, ventana ampliada y copia a Clipchamp. Abre la pestaña y desplaza cada control a la vista. Al salir restaura las pestañas y la posición previas, sin generar contenido ni modificar tus textos.
+
+VERSIONES DE LA EXTENSIÓN 3.1.56
+Distingue preparador antiguo, archivos más nuevos, extensión sin recargar y pestaña que conserva código anterior. Intenta una recarga de extensión por versión, también desde MRC. Si la pestaña conserva el código antiguo, pide guardar cambios y recargarla. Si los archivos siguen atrasados, Equipo → Abrir extensiones de mi navegador muestra la guía y copia la carpeta correcta. No se rebajan versiones ni se cambian preferencias de actualización.
+
+ÁREA NATIVA MRC 3.1.56
+El selector compara medidas internas con y sin barras de desplazamiento y agrupa rectángulos idénticos que Windows enumere más de una vez. No estima offsets ni escalas desconocidas; detiene áreas distintas ambiguas. Recalcula una vez si falla la geometría antes de pulsar. Los errores incluyen únicamente dimensiones, escala, número de vistas y paso; no incluyen capturas, posición de ventanas ni texto de campos.
+
+BÚSQUEDA DE CATEGORÍAS MRC 3.1.56
+Si el filtro falla, continúa por la lista. Solo pulsa opciones visibles dentro del desplegable y vuelve a obtener la lista si Flutter la reconstruye. Limita el recorrido y los reintentos; al fallar intenta cerrar el menú antes de mostrar el aviso. No selecciona otra categoría como sustituto.
+
+AVISOS DE ERROR 3.1.56
+Los avisos superiores tienen botón Cerrar y desaparecen a los 10 segundos cuando hay error. Indican si el informe técnico quedó guardado para su envío automático, ya estaba registrado, está desactivado o no se pudo guardar. No afirman que se envió sin confirmación. El panel inferior de reintento se conserva.
+
+AVISOS MÁS CLAROS 3.1.56
+El aviso rojo muestra un título corto, una explicación y un siguiente paso. El mensaje completo se conserva en Ver detalles y en el registro; abrir los detalles pausa el cierre automático hasta volver a plegarlos. Mantiene la X y el estado del informe técnico.
+
+EXCLUSIÓN LOCAL DEL CONTADOR 3.1.56
+Se puede excluir el envío de publicaciones de una cuenta de Windows mediante Excluir_publicaciones_locales.flag en LocalAppData/Contraplano. La preferencia no se distribuye a compañeros y no desactiva sus informes de error. También pausa el envío de publicaciones locales pendientes. No modifica el historial ya recibido ni identifica su equipo de origen. Se aplica al reiniciar el preparador actualizado.
+
+RESUMEN INFORMATIVO MRC 3.1.56
+La descripción MRC apunta a 60–110 palabras, con margen de 25–135 y hasta 950 caracteres para el campo nativo. Ya no aplica el límite SEO de 280 caracteres. Lee el cierre del artículo y, si debe recortar el contexto, conserva inicio y final. Cada oración lleva referencias internas a fragmentos de la fuente; comprueba referencias y cifras y revisa con Ollama el hecho central, cobertura, atribuciones, resultado y tono. Las referencias no se escriben en el formulario. Reintenta dos veces y deja pendiente si no hay un resumen aprobado: no usa una oración aislada como respaldo sin revisión. Renueva la caché anterior de descripciones. La comprobación con IA no sustituye la revisión editorial del usuario.
+
+CATEGORÍAS SIN CAMBIOS ACCIDENTALES 3.1.56
+La rueda del ratón sobre los campos cerrados Categoría de WordPress y Bloque del reporte MRC desplaza el panel sin cambiar ni guardar la selección. La lista abierta conserva su desplazamiento normal; se puede elegir con clic, teclado o escritura.
+
+PUBLICACIÓN E INFORME COMO UNA SOLA ELECCIÓN 3.1.56
+Al terminar se elige una opción: Guardar borrador, Publicar sin MRC o Publicar y preparar MRC. Ya no se puede pedir MRC manteniendo desactivada la publicación. La elección se guarda y restaura; si una preferencia antigua pedía no publicar y sí MRC, se convierte en Guardar borrador. El bloque de MRC solo es obligatorio cuando se elige preparar el informe. El informe sigue requiriendo publicación confirmada; se conserva la revisión previa de publicación. La guía visual explica las tres opciones.
+
+AVISOS DE VERSIÓN PRECISOS 3.1.56
+Distingue archivos antiguos de la extensión, navegador que aún necesita recargarlos, pestaña con código antiguo y preparador anterior a la extensión. Una versión distinta no prueba una carpeta equivocada. Si los archivos de la extensión ya se detectan antiguos, informa que hay que actualizarlos y abre la guía, en vez de intentar una recarga automática inútil. Conserva un único intento de recarga cuando los archivos son compatibles o no se pudieron confirmar. El aviso corto muestra el paso adecuado.
+
+CORRECCIÓN DE REFERENCIAS MRC 3.1.56
+Ollama recibe un formato estructurado que exige textos y referencias numéricas dentro del rango real de la fuente. El puente local solo permite esa forma concreta. Normaliza números escritos como texto y referencias repetidas sin adivinar otros números. Si las referencias faltan o son inválidas, intenta corregirlas una vez conservando exactamente las oraciones; rechaza cambios de contenido, falta de respaldo, cifras incompatibles y revisiones de hechos no aprobadas. El aviso distingue validación de referencias de conexión con la IA. Diagnóstico técnico MRCReferenceValidation sin enviar noticia ni borrador. Se corrige además la validación del nombre de la extensión en el receptor de errores.
+
+CIFRAS DEL RESUMEN MRC 3.1.56
+Reconoce cantidades escritas con letras en español (hasta centenas), decimales no ambiguos con punto o coma, horas y puntuación final. No acepta substrings de otra cifra ni adivina el significado de separadores ambiguos. Las referencias pueden señalar hasta ocho fragmentos por oración. Si faltan respaldos numéricos, el intento de reparación recibe las cifras y candidatos concretos encontrados en la fuente, sin considerarlos respaldo confirmado: sigue siendo obligatorio comprobar sujeto y unidad. Permite un intento de reparar por borrador (dos como máximo), con el plazo global anterior. Revisa motivos de subgrupos; puede omitir una oración generada no principal con atribución numérica incompatible entre sus citas y luego debe volver a comprobar integridad, respaldo y cobertura del resumen restante. Nunca modifica el artículo fuente. Renueva la caché anterior. Prueba real con el texto completo de Arica aportado por el usuario aprobada; el uso real en MRC requiere confirmación del usuario.
+
+TÍTULO MRC SIN ESCRITURA REPETIDA 3.1.56
+Si el campo ya coincide con el título esperado, no lo escribe otra vez; la revisión final restaura solo campos diferentes. Para reemplazar un título, envía Ctrl+A y Backspace en fases separadas y exige confirmación estable de campo vacío en Flutter antes de escribir. El borrado previo solo está permitido para Título y mantiene las comprobaciones de navegador, ventana activa y área. Espera confirmación estable tras escribir para evitar reintentos prematuros. Requiere actualizar y reiniciar el preparador junto con la extensión. Pruebas simuladas con confirmación tardía, título ya correcto, título duplicado, fallo de borrado y pérdida de foco aprobadas; no se modificaron reportes reales durante la prueba.
+
+RECUPERACIÓN DEL MENÚ MRC 3.1.56
+Tras reintentar espera la pestaña visible y con foco antes de leer controles. Selecciona la opción mediante el menú accesible y comprueba el valor; recurre al clic nativo solo si hace falta. Si un clic nativo falla, comprueba si se aplicó parcialmente antes de repetir. El cierre se verifica en el formulario, ignorando nodos ocultos conservados por Flutter, y puede usar el botón del desplegable si Escape no responde. No sigue repitiendo aperturas cuando no confirma el cierre. Conserva el primer error de interacción y distingue fallo del clic de ausencia de categoría. El error nativo registra en CMD cuántos eventos aceptó Windows y su código técnico, sin afirmar una causa de permisos no comprobada. Se mantiene la validación de ventana/área y las guardas del selector nativo. Pruebas simuladas aprobadas; pendiente confirmación en MRC real.
+
+AVISOS ORDENADOS Y PESTAÑA MRC 3.1.56
+El cuadro azul separa el motivo y la acción. Los mensajes largos e historial quedan en «Ver detalles del proceso». Si MRC pierde el foco durante la selección de categoría, el aviso pide volver a esa pestaña y reintentar; no lo confunde con una categoría que falta.
+
+CORRECCIÓN DE IMAGEN 3.1.57
+La descarga de imagen ignora marcadores de carga diferida (data:svg), envía el enlace de origen, pide solo formatos compatibles y explica si el sitio devolvió una página web o AVIF.
+
+MEJORAS DE OLLAMA 3.1.58
+La IA local recibe el texto completo (contexto de 8192 tokens; antes se recortaba en notas largas). La generacion se lee en streaming y solo se considera atascada tras 5 minutos sin datos. Los errores de Ollama muestran su mensaje real. El modelo queda cargado 30 minutos. Una segunda solicitud espera su turno. El limite de la extension sube a 10 minutos. La revision de citas del guion ignora mayusculas y acepta tramos unidos con puntos suspensivos si cada tramo esta en la noticia.
+
+NOTICIA MANUAL MAS ROBUSTA 3.1.59
+La confirmacion del guardado del borrador espera hasta 8 segundos por lectura y 90 en total (antes 3 y 45), y si falla explica que no coincide (estado, titulo o contenido) sin mostrar el texto. Al retomar un borrador recargando la pestana, el flujo ahora continua con la imagen y los ajustes en vez de quedarse en pausa.
+
+MODELO DE IA AUTOMATICO 3.1.60
+Contraplano admite qwen3.5:4b (ligero, 3.3 GB) y qwen3.5:9b (mas calidad, 6.6 GB) y detecta solo cual usar: el que elija la persona en Equipo y configuracion o, en Automatico, el recomendado segun la RAM y la memoria de la GPU NVIDIA (9b solo con unos 10 GB de VRAM o mas; en el resto de equipos, 4b). Si el elegido no esta instalado se usa el otro; si no hay ninguno, el asistente descarga el recomendado. Quien ya tenia el 9b lo conserva sin descargar nada. El asistente muestra la RAM y la GPU detectadas con indicaciones. La extension no cambia: el preparador sustituye el nombre del modelo por el detectado. Corrige ademas la comparacion de parrafos con saltos de linea en la extension.
+
+ERRORES TECNICOS 3.1.61
+Los reportes de errores tecnicos ya no van al servidor de ChatGPT Sites (retirado). Cada equipo los envia a un tema privado de ntfy.sh (nombre largo y aleatorio en Contraplano_Diagnostico.py) y, si existe la carpeta compartida OneDrive/Contraplano_Actualizaciones, tambien deja una copia en Errores. Si el envio falla, el reporte queda en Diagnostico_local y se reintenta cada minuto. Siguen sin enviarse mensajes completos, noticias, URLs, nombres ni rutas, y se respeta la opcion Enviar errores tecnicos al equipo. ntfy.sh conserva los mensajes unas 12 horas: hay que revisarlos en ese plazo.
+
+IMAGEN CORRECTA EN ELSERENENSE 3.1.62
+En elserenense.cl el lector podia tomar la miniatura de otra nota (menu de Comunales o Lo ultimo) en lugar de la foto de la noticia. Ahora la imagen destacada se toma del contenedor mvp-post-feat-img de la propia nota, se descartan las miniaturas de otras notas (clases mvp-mid/small/tiny-thumb o nombres terminados en -NNNxNNN de hasta 499 px) y, si la pagina no trae imagen destacada, se usa og:image antes que cualquier imagen generica.
+
+PALABRA CLAVE HASTA 60 CARACTERES 3.1.63
+La palabra clave principal puede tener hasta 60 caracteres (antes 48), tanto en la lista de frases permitidas como en la validacion y en las instrucciones a la IA. Con esto el modelo ligero ya no pierde intentos por proponer frases de 49 a 60 caracteres.
+
+PALABRAS CLAVE: MENOS RECHAZOS REPETIDOS 3.1.64
+Cuando la revision rechaza una frase por un adorno que cita entre comillas (por ejemplo "sube a escena"), ese fragmento se retira de las opciones de los intentos siguientes y se le dice a la IA que no lo repita, en vez de volver a proponerlo. Solo se veta lo citado antes de nombrar el hecho central, nunca el nombre de la obra o el suceso. La revision acepta ademas verbos de accion que describen el suceso ("se presenta", "sube a escena") cuando la frase nombra al protagonista o la obra.
+
+PUNTAJE MINIMO 83 3.1.65
+El puntaje minimo de Rank Math para publicar automaticamente (y para omitir la preparacion repetida de una entrada existente) baja de 85 a 83. Las noticias encargadas siguen publicandose sin exigir puntaje. Los textos y avisos de la aplicacion y de la extension se actualizaron a 83.
+
+MRC: REINTENTO SI OTRA VENTANA TAPA EL CONTROL 3.1.66
+Si otra ventana tapa un instante el control de MRC, el selector de Windows ya no falla a la primera: sube el navegador por encima de las ventanas normales (sin cambiar el foco) y reintenta hasta 3 veces con 0,4 segundos entre intentos. Si sigue tapado, el aviso indica el titulo de la ventana que lo cubre.
+
+SITIOS CON CERTIFICADO NO RECONOCIDO 3.1.67
+Algunos sitios (por ejemplo diarioeldia.cl) fallaban al obtener la noticia con CERTIFICATE_VERIFY_FAILED porque Windows aun no tenia instalada su raiz de certificados (Windows la agrega solo cuando un navegador la necesita). Contraplano ahora incluye Contraplano_Certificados.py (modulo que viaja en la actualizacion normal), un paquete de raices publicas conocidas (Mozilla/certifi), que se suma al almacen de Windows al descargar noticias e imagenes. La verificacion del certificado sigue activa: un sitio con certificado falso o desconocido sigue siendo rechazado.
+
+FILTRO DE TEXTO AJENO A LA NOTICIA 3.1.68
+Al obtener una noticia desde su enlace se omiten los parrafos que no son parte de ella: enlaces a otras notas ("Leer tambien:", "Lee tambien:", "Ver tambien:", "Te puede interesar", "Notas relacionadas"), invitaciones del medio ("Mas noticias gratis en:", "Las noticias de la region, al instante y gratis", "Siguenos en", "Unete a nuestro canal de WhatsApp", "Suscribete") y avisos como Publicidad o derechos reservados. Solo se omiten parrafos cortos (hasta 220 caracteres) que empiezan asi o contienen esas frases promocionales, para no tocar oraciones normales de la noticia. Cada parrafo omitido queda anotado en el registro. No se aplica al texto escrito o pegado a mano ni a las noticias encargadas.
+
+NOTICIAS CON HTML DESCUIDADO 3.1.69
+El lector de noticias ya no pierde el cuerpo de la nota cuando la pagina trae una etiqueta de cierre sin apertura (por ejemplo </span> suelto): antes eso daba por terminado el contenido y solo quedaba el primer parrafo (caso antofagastaaldia.cl, donde se obtenia unicamente la bajada). Ademas se omite la bajada o resumen marcado como post-excerpt, que no forma parte del texto de la nota.
+
+IMAGEN DESTACADA COMO FONDO CSS Y NOMBRES CON ESPACIOS 3.1.70
+Algunos temas (tagDiv/Newspaper, p. ej. aricaldia.cl) no ponen la imagen de la nota en una etiqueta img sino como fondo CSS (.tdb-featured-image-bg). Ahora se lee tambien ese fondo, despues de la imagen principal, la destacada de WordPress y og:image y antes de cualquier imagen generica. Ademas las direcciones con espacios o caracteres no ASCII en el nombre del archivo (por ejemplo un espacio fino antes de a.m.) se codifican antes de descargar; antes la descarga fallaba con "unknown url type" o por caracteres no validos.
+
+TITULO SEO CON PALABRAS CLAVE LARGAS 3.1.71
+Con claves de 49 a 60 caracteres (permitidas desde 3.1.63) el titulo SEO no podia incluir una power word dentro de los 60 caracteres y la comprobacion de Rank Math fallaba (noticia de Maitencillo). La clave principal vuelve a tener un maximo de 54 caracteres, que deja espacio para ": unico". Ademas el titulo de respaldo prueba ahora varias variantes ("clave: golpe impactante", "clave: impactante", "clave impactante", "clave: historico", "clave: unico", "clave nuevo") y usa la primera que cabe en 60 caracteres.
+
+NOTICIA MANUAL: UN PARRAFO POR LINEA 3.1.72
+Al crear la noticia manual, cada linea del texto pegado pasa a ser un parrafo de WordPress. Antes solo una linea en blanco separaba parrafos y los saltos simples quedaban como <br> dentro de un unico bloque, de modo que un texto de Word, Docs o Notas (parrafos separados por un solo salto) salia como un bloque enorme. Una linea cortada por el ancho de pantalla (sin punto final y la siguiente empieza en minuscula) se une a la anterior; una linea en blanco siempre separa parrafos. Las vinetas y los subtitulos se conservan como lineas propias, sin cambiar su texto.
+
+NOTICIA MANUAL: SUBTITULOS COMO ENCABEZADO 3.1.73
+Al crear la noticia manual, una linea corta (hasta 80 caracteres y 12 palabras) con mayuscula inicial, sin punto, coma ni dos puntos, que no sea la primera ni la ultima linea ni una vineta, se crea como encabezado H2 de WordPress en lugar de parrafo (por ejemplo "Alianza publico-privada" o "Un proyecto que seguira avanzando"). Los textos con dos puntos ("Foto: Cedido"), las vinetas y las lineas con punto final siguen siendo parrafos. Los encabezados no cuentan en las revisiones de parrafos largos de Rank Math.
+
+PEGAR CON FORMATO 3.1.74
+Al pegar en Contenido completo un texto copiado de Word, Google Docs o una pagina web, Contraplano lee el formato del portapapeles (Contraplano_Formato.py) y conserva la estructura con marcas simples: una linea que empieza con "## " es un subtitulo y **texto** es negrita. Un parrafo que esta entero en negrita, es corto y no termina en punto pasa a subtitulo; los titulos de la pagina (h1-h6) tambien; las viñetas quedan como lineas con •. Una linea en blanco separa parrafos. Si el portapapeles solo trae texto simple, se pega como siempre. Tambien se pueden escribir las marcas a mano. Al crear la noticia manual, "## " se crea como encabezado H2 de WordPress y **texto** como negrita; el texto sin marcas es el contenido real (para el conteo, la comprobacion del borrador y las revisiones de SEO). Si las marcas no coinciden con el texto, se ignoran y rige la deteccion automatica de subtitulos de la 3.1.73.
+
+ESTADISTICAS DE EQUIPOS EN USO 3.1.75
+Una vez al dia, cada equipo avisa que el programa esta en uso: solo un identificador aleatorio del equipo (el mismo de los reportes de errores), la version y la fecha, a un tema privado de ntfy.sh (y, si existe, a la carpeta compartida OneDrive/Contraplano_Actualizaciones/Uso). Respeta la opcion Enviar datos tecnicos al equipo; no incluye textos, imagenes, credenciales ni datos personales. El responsable ejecuta bu/estadisticas/recolectar_estadisticas.py (no viaja en las actualizaciones), que guarda los avisos sin duplicados y genera resumen.md: equipos distintos, activos en 24 h, 7 y 30 dias, versiones en uso, noticias publicadas y errores por categoria. ntfy.sh conserva los avisos unas 12 horas, asi que el recolector debe ejecutarse al menos cada pocas horas. No cuenta descargas del instalador.
+
+TITULAR EN SITIOS SIN METADATOS 3.1.76
+Si la pagina no publica og:title, el titular se toma del encabezado visible de la noticia (H1 entry-title), como en hvaradio.cl, en vez de informar que no se reconoce el cuerpo. Si el primer parrafo repite el titular, se omite.
+
+TEXTO OCULTO POR CLASES DEL TEMA 3.1.77
+Las clases de las etiquetas html y body ya no descartan contenido. En sitios como fronteranorte.cl (tema Jannah) el body usa clases como hide_related o has-mobile-share, que se confundian con bloques relacionados o de compartir y dejaban la noticia sin cuerpo.
+
+CIFRAS DEL RESUMEN MRC 3.1.78
+Si el resumen usa una cifra correcta pero la IA cita el fragmento equivocado (por ejemplo "Ruta 5" o "kilometro 1473"), se agrega el fragmento de la noticia que contiene esa misma cifra junto a la misma palabra. Las cifras que no aparecen asi en la fuente se siguen rechazando y la revision de los hechos se mantiene.
+
+IMAGEN PEQUENA AL ANCHO MAXIMO 3.1.79
+Si la imagen de la entrada es mas pequena que el ancho del contenido, se amplia hasta ese ancho (igual que arrastrar el punto del borde derecho en WordPress). Se aplica antes de guardar el borrador, o al cambiar la imagen de una entrada publicada. Una imagen ampliada puede verse menos nitida. Si no se puede ajustar, se deja un aviso y el proceso continua.
+
+MEJORAR IMAGENES PEQUENAS CON IA 3.1.80
+Al descargar o elegir una imagen de menos de 800 px de ancho, el preparador ofrece mejorarla a HD con Real-ESRGAN (Contraplano_Mejorar_Imagen.py). La primera vez descarga la herramienta (45 MB) desde github.com/xinntao/Real-ESRGAN (licencia BSD-3) y verifica su huella; queda en %LOCALAPPDATA%\Contraplano\herramientas_hd y no viaja en las actualizaciones. La imagen no sale del equipo, la original se conserva y la nueva se guarda junto a ella con _HD. Requiere tarjeta grafica compatible con Vulkan; si falla se usa la original. La IA inventa detalles: revisar caras, patentes y letras. Se desactiva en la pestana Imagen.
+
+MINIATURAS DE OTRAS NOTAS 3.1.81
+Las imagenes marcadas por WordPress como miniatura (attachment-thumbnail o size-thumbnail) pertenecen a listas de otras notas y ya no se eligen como imagen de la noticia. En radiopaulina.cl se tomaba la foto de la primera nota de la barra lateral.
+
+RESUMEN MRC: ATRIBUCIONES Y REINTENTOS 3.1.82
+El enunciado ya no sugiere "segun Carabineros" y se rechaza un resumen que nombre una institucion ausente de la noticia, o que presente como segura una situacion irregular que la fuente da como aparente. La correccion pedida a la IA indica que fallo de verdad (incluida la palabra literaria) y hay tres intentos en vez de dos.
+
+BORRADOR MANUAL VACIO 3.1.83
+Al crear la noticia manual, el texto se escribe tambien en el contenido de la entrada y no solo en el lienzo del editor, que podia descartarlo si WordPress aun estaba cargando. Si el servidor guarda el borrador con titulo pero sin contenido, se vuelve a colocar el mismo texto (hasta dos veces); si el borrador ya tiene algo escrito, no se toca.
+
+PALABRA CLAVE, IMAGEN Y PARRAFOS EN NOTICIA MANUAL 3.1.84
+Las comillas tipograficas y rectas cuentan igual al buscar la palabra clave; no se usan frases con comas o comillas ni se empieza por articulo, y un nombre de obra o evento es valido aunque no tenga verbo. Si WordPress rechaza la imagen, ahora se informa el motivo. En noticias manuales, si Rank Math no muestra la revision de parrafos cortos se deja un aviso y el proceso continua.
+
+AVISO FALSO AL TERMINAR 3.1.85
+Al terminar con exito, la pestana de WordPress se recarga y mostraba "Un paso quedo pendiente / no hay una preparacion activa" como si fuera un error. Ahora se guarda el resultado antes de recargar y se muestra como "Proceso terminado" (o como pendiente solo si de verdad quedo algo). Abrir una entrada sin tarea muestra "Entrada abierta" como aviso informativo, con el boton para iniciar la preparacion.
+
+REVISAR DE NUEVO AL TERMINAR 3.1.86
+El resultado final que aparece tras recargar la pestana ya no se cierra solo e incluye el boton "Revisar de nuevo esta entrada" con una nota: si falta algo se puede repetir la revision con las mismas opciones (categoria, bloque, publicacion y MRC); si la entrada ya esta publicada, la revision continua con MRC.
+
+
+EMOL.CL 3.1.87
+En emol.com el cuerpo de la noticia va en bloques <div> y no en parrafos <p>, por lo que solo se leia el pie de pagina. Ahora se reconocen esos bloques y se omiten los avisos internos del sitio.
+
+
+SEGUIR INTENTANDO 3.1.88
+Si el humanizador sigue bajo el minimo de palabras tras 3 intentos, el panel ahora ofrece el boton «Seguir intentando», que vuelve a pulsar Humanizar articulo con otros 3 intentos. Si la persona no lo pulsa, no se autorrellena nada.
+Si el humanizador del sitio no llega al minimo, el panel tambien ofrece «Humanizar con Ollama»: la IA local reescribe la noticia (sin cifras nuevas) y se sigue como una noticia manual, con borrador, imagen y ajustes de Rank Math.
+El texto de Ollama amplia la noticia (600+ palabras, secciones con ## y las reglas de estilo del humanizador) pero un modelo local puede introducir errores o relleno: por eso la entrada queda siempre como BORRADOR, sin publicar ni abrir MRC, y debe revisarse.
+
+
+HUMANIZAR CON OLLAMA, REVISION DE FIDELIDAD 3.1.90
+Despues de reescribir, una segunda pasada de Ollama contrasta cada oracion con la noticia original y elimina las que traen datos que el original no tiene (detalles, causas, generalizaciones). Si el original es breve (menos de 400 palabras) ya no se rellena hasta 600: el texto queda de largo parecido, fiel, y el panel avisa que Rank Math pedira 600. Siempre queda como borrador.
+
+
+PALABRAS CLAVE EN TEXTOS DE OLLAMA 3.1.91
+Al humanizar con Ollama, la palabra clave principal y las secundarias se definen sobre el texto recien escrito (la principal aparece literal en el primer parrafo). El editor las usa para Rank Math, titulo SEO, enlace permanente y descripcion, sin pedir otra seleccion que podia fallar y dejar el SEO sin hacer.
+
+
+PALABRA CLAVE AUTOMATICA 3.1.92
+Si Ollama no aprueba ninguna palabra clave tras 3 intentos, se elige sola la mejor frase corta que aparece al inicio del texto (priorizando el hecho: trafico de drogas, homicidio, robo...), se avisa en el panel y se continua con el SEO. Se puede cambiar en Rank Math.
+
+
+PALABRAS CLAVE, DENSIDAD Y LARGO 3.1.93
+La seleccion automatica ya no termina en conectores (como "Detenido mientras") y completa hasta tres palabras clave. En textos de Ollama se pide usar la palabra clave 4 a 6 veces y, si el original tiene 300 palabras o mas, llegar a 600. El texto alternativo de la imagen se asegura con la palabra clave principal.
+
+
+BOTON PUBLICAR AHORA 3.1.94
+Si la entrada quedo guardada como borrador, cumple Rank Math 83 o mas y no se publico (por ejemplo, publicacion automatica desactivada), el panel final ofrece «Publicar ahora», con una confirmacion antes de publicar. No abre MRC.
+
+
+ANTOFAGASTA.TV 3.1.95
+Al obtener noticias de antofagasta.tv (y sitios de la misma plataforma) se lee solo el bloque del cuerpo; ya no se mezclan titulares ni bajadas de otras noticias.
+
+
+DIEZ INTENTOS DEL HUMANIZADOR 3.1.96
+Cuando el humanizador del sitio entrega menos del minimo de palabras, ahora reintenta hasta 10 veces (antes 3). Se detiene antes si avisa falta de tokens. Despues de los 10 siguen los botones «Seguir intentando» y «Humanizar con Ollama».
+
+Version 3.1.97
+- Si el humanizador queda a 80 palabras o menos del minimo de 600, Ollama agrega algunas oraciones basadas en la noticia original antes de rellenar el borrador. Conviene revisarlas. Si no logra completarlas, se sigue reintentando como antes.
+
+Version 3.1.98
+- Descripcion MRC: si el resumen sale demasiado largo se quitan las ultimas oraciones; la revision de subgrupos solo se aplica cuando la noticia habla de varias personas detenidas; se mantiene "presunto" para el responsable cuando la fuente lo usa.
+
+Version 3.1.99
+- Descripcion MRC: si no sale un resumen valido desde la entrada (por ejemplo, un texto muy literario), se intenta con el texto original de la noticia.
+
+Version 3.1.100
+- Humanizar con Ollama: si la revision borra un hecho de la fuente o se pierde un "presuntamente", se recupera la oracion original. Si la fuente es muy corta, se avisa que no se puede llegar a 600 palabras sin inventar datos.
+

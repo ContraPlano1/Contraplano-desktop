@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Autocompletar Contraplano",
+  "version": "3.1.101",
+  "description": "Rellena título y contenido del humanizador de Contraplano desde el preparador local.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://contraplano.cl/wp-admin/*",
+        "https://www.contraplano.cl/wp-admin/*"
+      ],
+      "js": [
+        "bootstrap.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://contraplano.cl/wp-admin/*",
+        "https://www.contraplano.cl/wp-admin/*",
+        "https://modulo-de-reportes-contraplano.web.app/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://contraplano.cl/*",
+    "https://www.contraplano.cl/*",
+    "https://modulo-de-reportes-contraplano.web.app/*"
+  ]
+}
